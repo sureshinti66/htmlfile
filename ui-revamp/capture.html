@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWR screen capture</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/gallery.css">
+</head>
+<body class="capture">
+  <div id="stage"></div>
+  <script src="assets/screens.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const id = params.get("id") || "programs";
+    const theme = params.get("theme") || "light";
+    const screen = SCREENS.find((s) => s.id === id) || SCREENS[0];
+    document.body.classList.toggle("dark-studio", theme === "dark");
+    document.getElementById("stage").innerHTML = device(theme, screen.render());
+    document.title = `${screen.title} · ${theme}`;
+  </script>
+</body>
+</html>
