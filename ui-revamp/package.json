@@ -1,0 +1,11 @@
+{
+  "name": "awr-ui-revamp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "export": "node export-screens.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.8.0"
+  }
+}

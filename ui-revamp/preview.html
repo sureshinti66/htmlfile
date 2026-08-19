@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWR Listen — UI screens for client confirmation</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/gallery.css">
+  <style>
+    .shot {
+      width: 390px;
+      border-radius: 44px;
+      display: block;
+      box-shadow: 0 24px 50px rgba(0,0,0,.35);
+    }
+  </style>
+</head>
+<body class="gallery">
+  <div class="gallery-wrap">
+    <header class="gallery-hero">
+      <div class="eyebrow">Send to client · PNG screens</div>
+      <h1>AWR Listen UI revamp</h1>
+      <p>
+        Graphic screens only — light and dark for every flow. Please confirm if this direction is good.
+        Interactive HTML mockups: <a href="index.html" style="color:#e8c989">index.html</a>.
+        PNG files live in the <code>screens/</code> folder.
+      </p>
+    </header>
+    <main id="pairs"></main>
+  </div>
+  <script>
+    const items = [
+      ["01", "programs", "Programs"],
+      ["02", "episodes", "Program episodes"],
+      ["03", "player", "Now playing"],
+      ["04", "speed", "Playback speed"],
+      ["05", "favorites", "Favorite episodes"],
+      ["06", "language", "Language"],
+      ["07", "menu", "Side menu"],
+      ["08", "options", "Program options"],
+      ["09", "quality", "Audio quality"],
+    ];
+    document.getElementById("pairs").innerHTML = items.map(([n, id, title]) => `
+      <section class="pair">
+        <h2>${n}. ${title}</h2>
+        <p>Light theme · Dark theme</p>
+        <div class="phones">
+          <div class="phone-card">
+            <div class="label"><b>Light</b><span>${id}</span></div>
+            <img class="shot" src="screens/${n}-${id}-light.png" alt="${title} light">
+          </div>
+          <div class="phone-card">
+            <div class="label"><b>Dark</b><span>${id}</span></div>
+            <img class="shot" src="screens/${n}-${id}-dark.png" alt="${title} dark">
+          </div>
+        </div>
+      </section>`).join("");
+  </script>
+</body>
+</html>

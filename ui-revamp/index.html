@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWR Listen — UI revamp for client review</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/gallery.css">
+</head>
+<body class="gallery">
+  <div class="gallery-wrap">
+    <header class="gallery-hero">
+      <div class="eyebrow">Client preview · Light + Dark</div>
+      <h1>AWR Listen.<br>A calmer, richer radio app.</h1>
+      <p>
+        Same features you already have — programs, episodes, player, favorites, language, and settings —
+        redesigned as one warm editorial system. Two complete themes, built to feel premium the moment someone opens a screen.
+      </p>
+      <div class="tokens">
+        <span class="token"><i class="swatch" style="background:#b8453a"></i> Terracotta accent</span>
+        <span class="token"><i class="swatch" style="background:#c9a15b"></i> Candle gold</span>
+        <span class="token"><i class="swatch" style="background:#f3ede4"></i> Linen light</span>
+        <span class="token"><i class="swatch" style="background:#100e0c"></i> Chapel dark</span>
+        <span class="token">Fraunces + Outfit</span>
+      </div>
+    </header>
+    <main id="gallery"></main>
+  </div>
+  <script src="assets/screens.js"></script>
+  <script>
+    const root = document.getElementById("gallery");
+    SCREENS.forEach((screen) => {
+      const pair = document.createElement("section");
+      pair.className = "pair";
+      pair.innerHTML = `<h2>${screen.title}</h2><p>${screen.caption}</p><div class="phones"></div>`;
+      const phones = pair.querySelector(".phones");
+      ["light", "dark"].forEach((theme) => {
+        const card = document.createElement("div");
+        card.className = "phone-card";
+        card.innerHTML = `<div class="label"><b>${theme === "light" ? "Light theme" : "Dark theme"}</b><span>${screen.id}</span></div>`;
+        card.insertAdjacentHTML("beforeend", device(theme, screen.render()));
+        phones.appendChild(card);
+      });
+      root.appendChild(pair);
+    });
+  </script>
+</body>
+</html>
